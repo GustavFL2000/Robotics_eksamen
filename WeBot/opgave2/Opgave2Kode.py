@@ -9,7 +9,7 @@ WHEEL_DISTANCE = 0.052
 INITIAL_X = 0.375
 INITIAL_Y = -0.875
 
-# Goal Seeking distances (meters)
+#goal Seeking distances (meters)
 GOAL_SEEKING_DISTANCE = 0.30
 STOP_DISTANCE = 0.10
 
@@ -41,17 +41,17 @@ def get_angle_to_box(robot_node, robot_position, box_position):
     dx = box_position[0] - robot_position[0]
     dy = box_position[1] - robot_position[1]
 
-    # Vinklen til boksen
+    #Vinklen til boksen
     target_angle = math.atan2(dy, dx)
 
-    # Robottens nuværende retning
+    #Robottens nuværende retning
     orientation = robot_node.getOrientation()
     robot_angle = math.atan2(orientation[3], orientation[0])
 
-    # Beregn vinkelforskellen
+    #Beregn vinkelforskellen
     angle_error = target_angle - robot_angle
 
-    # Normaliser vinklen mellem -pi og pi
+    #Normaliser vinklen mellem -pi og pi
     angle_error = math.atan2(
         math.sin(angle_error),
         math.cos(angle_error)
@@ -134,9 +134,7 @@ def run_robot(robot):
         left_speed = max_speed
         right_speed = max_speed
 
-        # -------------------------
-        # GOAL SEEKING
-        # -------------------------
+        ##Goal seeking 
         if distance < GOAL_SEEKING_DISTANCE:
 
             angle_error = get_angle_to_box(
@@ -163,9 +161,7 @@ def run_robot(robot):
                 left_speed = max_speed / 2
                 right_speed = max_speed / 2
 
-        # -------------------------
-        # WALL FOLLOWING
-        # -------------------------
+       ##WallFollowing
         elif front_wall:
             print("Wall Following: Turn right")
 
@@ -184,7 +180,7 @@ def run_robot(robot):
             left_speed = max_speed / 8
             right_speed = max_speed
 
-        # Opdater motorernes hastighed
+        #pdater motorernes hastighed
         left_motor.setVelocity(left_speed)
         right_motor.setVelocity(right_speed)
 
