@@ -1,0 +1,31 @@
+Pseudokode – Webots opgave 2
+
+INITIALISER robot, motorer og sensorer FIND robotten og kassen
+
+SÅ LÆNGE simuleringen kører: BEREGN afstanden mellem robotten og kassen
+
+    HVIS afstanden er under 0,10 meter:
+        STOP robotten
+        AFSLUT
+
+    AFLÆS afstandssensorerne
+
+    HVIS afstanden er under 0,30 meter:
+        BEREGN retningen mod kassen
+
+        HVIS robotten skal dreje mod venstre:
+            DREJ VENSTRE
+        ELLERS HVIS robotten skal dreje mod højre:
+            DREJ HØJRE
+        ELLERS:
+            KØR FREM MOD KASSEN
+
+    ELLERS:
+        HVIS der er en væg foran:
+            DREJ HØJRE
+        ELLERS HVIS der er en væg til venstre:
+            KØR LIGEUD
+        ELLERS:
+            DREJ VENSTRE
+
+    OPDATER motorernes hastighed
